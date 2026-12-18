@@ -1,10 +1,13 @@
-import React from "react";
+
+import { useState } from "react";
 import { Button, Card, CardContent, Chip } from "@mui/material";
 import { motion } from "framer-motion";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 
 const Projects = () => {
+  const [showAll, setShowAll] = useState(false);
+
   const projects = [
     {
       title: "FixNear",
@@ -30,23 +33,30 @@ const Projects = () => {
       technologies: ["React.js", "GSAP"],
       github: "https://github.com/AmarveerThenua/award-winning-site-clone.git",
       live: "/",
-      featured: true,
+      featured: false,
     },
     {
       title: "Todo App",
       description:
-        "A simple yet elegant todo application built with React , TypeScript and styled with Tailwind CSS.",
-      technologies: ["React.js", "TypeScript","Local Storage", "Tailwind CSS"],
-      github: "https://github.com/AmarveerThenua/TodoListWIthReact-Typescript",
+        "A simple yet elegant todo application built with React, TypeScript and styled with Tailwind CSS.",
+      technologies: [
+        "React.js",
+        "TypeScript",
+        "Local Storage",
+        "Tailwind CSS",
+      ],
+      github:
+        "https://github.com/AmarveerThenua/TodoListWIthReact-Typescript",
       live: "https://todo-list-w-ith-react-typescript.vercel.app/",
       featured: true,
     },
   ];
 
+  const visibleProjects = showAll ? projects : projects.slice(0, 3);
+
   return (
     <section id="projects" className="px-4 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-7xl">
-        {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -65,9 +75,8 @@ const Projects = () => {
           </p>
         </motion.div>
 
-        {/* Projects */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 30 }}
@@ -107,7 +116,6 @@ const Projects = () => {
                     },
                   }}
                 >
-                  {/* Featured */}
                   {project.featured && (
                     <Chip
                       label="Featured"
@@ -126,17 +134,14 @@ const Projects = () => {
                     />
                   )}
 
-                  {/* Project Title */}
                   <h3 className="text-lg font-bold sm:text-xl">
                     {project.title}
                   </h3>
 
-                  {/* Description */}
                   <p className="mt-3 flex-1 text-xs leading-6 text-zinc-400 sm:text-sm sm:leading-6">
                     {project.description}
                   </p>
 
-                  {/* Technologies */}
                   <div className="mt-5 flex flex-wrap gap-1.5">
                     {project.technologies.map((tech) => (
                       <Chip
@@ -157,7 +162,6 @@ const Projects = () => {
                     ))}
                   </div>
 
-                  {/* Buttons */}
                   <div className="mt-5 flex gap-2">
                     <Button
                       variant="outlined"
@@ -218,6 +222,28 @@ const Projects = () => {
             </motion.div>
           ))}
         </div>
+
+        {projects.length > 3 && (
+          <div className="mt-10 flex justify-center">
+            <Button
+              variant="outlined"
+              onClick={() => setShowAll((prev) => !prev)}
+              sx={{
+                color: "white",
+                borderColor: "#4f46e5",
+                textTransform: "none",
+                borderRadius: "8px",
+                padding: "8px 24px",
+                "&:hover": {
+                  backgroundColor: "#312e81",
+                  borderColor: "#6366f1",
+                },
+              }}
+            >
+              {showAll ? "Show Less" : "Show More"}
+            </Button>
+          </div>
+        )}
       </div>
     </section>
   );

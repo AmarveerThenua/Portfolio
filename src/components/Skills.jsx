@@ -12,7 +12,8 @@ const Skills = () => {
         "JavaScript",
         "React.js",
         "Tailwind CSS",
-        "Material UI",
+        "Framer-Motion",
+
       ],
     },
     {
@@ -21,7 +22,7 @@ const Skills = () => {
     },
     {
       title: "Tools",
-      skills: ["Git", "GitHub", "VS Code", "Postman", "Vite"],
+      skills: ["Git", "GitHub", "VS Code", "Postman", "Vite","Cursor AI"],
     },
   ];
 

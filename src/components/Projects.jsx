@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  Button,
-  Card,
-  CardContent,
-  Chip,
-} from "@mui/material";
+import { Button, Card, CardContent, Chip } from "@mui/material";
 import { motion } from "framer-motion";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
@@ -28,16 +23,29 @@ const Projects = () => {
       github: "https://github.com/AmarveerThenua/wanderlust.git",
       live: "#",
     },
-
+    {
+      title: "K72",
+      description:
+        "A high-fidelity recreation of the Awwwards-winning K72 agency site, built with React, Tailwind, and GSAP to master cinematic video backgrounds, infinite marquees, and complex scroll animations.",
+      technologies: ["React.js", "GSAP"],
+      github: "https://github.com/AmarveerThenua/award-winning-site-clone.git",
+      live: "/",
+      featured: true,
+    },
+    {
+      title: "Todo App",
+      description:
+        "A simple yet elegant todo application built with React , TypeScript and styled with Tailwind CSS.",
+      technologies: ["React.js", "TypeScript","Local Storage", "Tailwind CSS"],
+      github: "https://github.com/AmarveerThenua/TodoListWIthReact-Typescript",
+      live: "https://todo-list-w-ith-react-typescript.vercel.app/",
+      featured: true,
+    },
   ];
 
   return (
-    <section
-      id="projects"
-      className="px-4 py-20 sm:px-6 sm:py-24"
-    >
+    <section id="projects" className="px-4 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-7xl">
-
         {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
@@ -45,9 +53,7 @@ const Projects = () => {
           viewport={{ once: true }}
           className="mb-10 sm:mb-12"
         >
-          <p className="text-sm font-semibold text-indigo-400">
-            MY WORK
-          </p>
+          <p className="text-sm font-semibold text-indigo-400">MY WORK</p>
 
           <h2 className="mt-2 text-3xl font-bold sm:mt-3 sm:text-4xl lg:text-4xl">
             Featured Projects
